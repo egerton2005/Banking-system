@@ -14,6 +14,21 @@
     <Project Path="src\Lab4.Core\Lab4.Core.csproj" Type="Classic C#" />
     <Project Path="src\Lab4.Presentation\Lab4.Presentation.csproj" Type="Classic C#" />
   </Folder>
+  <Folder Name="/src/lab-5/" />
+  <Folder Name="/src/lab-5/Application/">
+    <Project Path="src\Lab5.Application.Abstractions\Lab5.Application.Abstractions.csproj" Type="Classic C#" />
+    <Project Path="src\Lab5.Application.Contracts\Lab5.Application.Contracts.csproj" Type="Classic C#" />
+    <Project Path="src\Lab5.Application\Lab5.Application.csproj" Type="Classic C#" />
+  </Folder>
+  <Folder Name="/src/lab-5/Domain/">
+    <Project Path="src\Lab5.Domain\Lab5.Domain.csproj" Type="Classic C#" />
+  </Folder>
+  <Folder Name="/src/lab-5/Infrastructure/">
+    <Project Path="src\Lab5.Infrastructure.Persistence\Lab5.Infrastructure.Persistence.csproj" Type="Classic C#" />
+  </Folder>
+  <Folder Name="/src/lab-5/Presentation/">
+    <Project Path="src\Lab5.Presentation.Web.Api\Lab5.Presentation.Web.Api.csproj" Type="Classic C#" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests\Lab1.Tests\Lab1.Tests.csproj" Type="Classic C#" />
     <Project Path="tests\Lab2.Tests\Lab2.Tests.csproj" Type="Classic C#" />
