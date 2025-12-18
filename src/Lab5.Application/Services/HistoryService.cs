@@ -22,9 +22,9 @@ public class HistoryService : IHistoryService
         Session? session = _context.Sessions.Query(request.SessionId);
         var id = new AccountId(request.AccountId);
         if (id != session?.AccountId)
-            return new GetHistory.Response.Failure("Unauthorized");
-        if (session.Role.CanViewHistory())
-            return new GetHistory.Response.Failure("Forbidden");
+            return new GetHistory.Response.Unauthorized("Unauthorized");
+        if (!session.Role.CanViewHistory())
+            return new GetHistory.Response.Forbidden("Forbidden operation");
 
         IEnumerable<AccountOperation> operations = _context.History.Query(id);
 

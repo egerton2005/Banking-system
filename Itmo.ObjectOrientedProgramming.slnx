@@ -23,7 +23,7 @@
   <Folder Name="/src/lab-5/Domain/">
     <Project Path="src\Lab5.Domain\Lab5.Domain.csproj" Type="Classic C#" />
   </Folder>
-  <Folder Name="/src/lab-5/Infrastructure/">
+  <Folder Name="/src/lab-5/Infrastrucure/">
     <Project Path="src\Lab5.Infrastructure.Persistence\Lab5.Infrastructure.Persistence.csproj" Type="Classic C#" />
   </Folder>
   <Folder Name="/src/lab-5/Presentation/">

@@ -1,7 +1,7 @@
 ﻿using Lab5.Application.Abstractions.Persistence;
 using Lab5.Application.Abstractions.Persistence.Repositories;
 
-namespace Lab5.Infrastructure.Persistence.Persistence;
+namespace Lab5.Infrastructure.Persistence;
 
 public class PersistenceContext : IPersistenceContext
 {

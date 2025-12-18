@@ -18,8 +18,14 @@ public class AccountService : IAccountService
 
     public CreateAccount.Response CreateAccount(CreateAccount.Request request)
     {
+        Session? session = _context.Sessions.Query(request.SessionId);
+        if (session is null)
+            return new CreateAccount.Response.Unauthorized("Session not found");
+        if (!session.Role.CanCreateAccount())
+            return new CreateAccount.Response.Forbidden("Forbidden operation");
+
         if (Password.IsInvalid(request.Password))
-            return new CreateAccount.Response.Failure("Invalid password");
+            return new CreateAccount.Response.InvalidPassword("Invalid password");
 
         var account = new Account(
             AccountId.Default,
@@ -35,13 +41,13 @@ public class AccountService : IAccountService
         Session? session = _context.Sessions.Query(request.SessionId);
         var id = new AccountId(request.AccountId);
         if (id != session?.AccountId)
-            return new Deposit.Response.Failure("Unauthorized");
-        if (session.Role.CanDeposit())
-            return new Deposit.Response.Failure("Forbidden");
+            return new Deposit.Response.Unauthorized("Unauthorized");
+        if (!session.Role.CanDeposit())
+            return new Deposit.Response.Forbidden("Forbidden operation");
 
         Account? account = _context.Accounts.Query(id);
         if (account is null)
-            return new Deposit.Response.Failure("Account not found");
+            return new Deposit.Response.AccountNotFound("Account not found");
 
         var amount = new Money(request.Amount);
         account.Deposit(amount);
@@ -60,13 +66,13 @@ public class AccountService : IAccountService
         Session? session = _context.Sessions.Query(request.SessionId);
         var id = new AccountId(request.AccountId);
         if (id != session?.AccountId)
-            return new GetBalance.Response.Failure("Unauthorized");
-        if (session.Role.CanViewBalance())
-            return new GetBalance.Response.Failure("Forbidden");
+            return new GetBalance.Response.Unauthorized("Unauthorized");
+        if (!session.Role.CanViewBalance())
+            return new GetBalance.Response.Forbidden("Forbidden operation");
 
         Account? account = _context.Accounts.Query(id);
         if (account is null)
-            return new GetBalance.Response.Failure("Account not found");
+            return new GetBalance.Response.AccountNotFound("Account not found");
 
         _context.History.Add(new AccountOperation(
             OperationType.ViewBalance,
@@ -80,16 +86,23 @@ public class AccountService : IAccountService
         Session? session = _context.Sessions.Query(request.SessionId);
         var id = new AccountId(request.AccountId);
         if (id != session?.AccountId)
-            return new Withdraw.Response.Failure("Unauthorized");
-        if (session.Role.CanWithdraw())
-            return new Withdraw.Response.Failure("Forbidden");
+            return new Withdraw.Response.Unauthorized("Unauthorized");
+        if (!session.Role.CanWithdraw())
+            return new Withdraw.Response.Forbidden("Forbidden operation");
 
         Account? account = _context.Accounts.Query(id);
         if (account is null)
-            return new Withdraw.Response.Failure("Account not found");
+            return new Withdraw.Response.AccountNotFound("Account not found");
 
         var amount = new Money(request.Amount);
-        account.Withdraw(amount);
+        if (!account.Withdraw(amount))
+        {
+            _context.History.Add(new AccountOperation(
+                OperationType.Withdraw,
+                id,
+                request.Amount));
+            return new Withdraw.Response.NotEnoughMoney("Account not enough money");
+        }
 
         _context.Accounts.Update(account);
         _context.History.Add(new AccountOperation(

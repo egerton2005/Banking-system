@@ -32,4 +32,10 @@ public class Password
         => p1._value == p2._value;
 
     public static bool operator !=(Password p1, Password p2) => !(p1 == p2);
+
+    private bool Equals(Password other)
+    {
+        if (ReferenceEquals(this, other)) return true;
+        return _value == other._value;
+    }
 }

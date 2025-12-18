@@ -10,6 +10,8 @@ public static class CreateUserSession
 
         public sealed record Success(Guid SessionId) : Response;
 
-        public sealed record Failure(string Message) : Response;
+        public sealed record AccountNotFound(string Message) : Response;
+
+        public sealed record InvalidPassword(string Message) : Response;
     }
 }

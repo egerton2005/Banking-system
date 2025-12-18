@@ -2,7 +2,7 @@
 using Lab5.Domain.Models;
 using Lab5.Domain.ValueObjects;
 
-namespace Lab5.Infrastructure.Persistence.Persistence.Repositories;
+namespace Lab5.Infrastructure.Persistence.Repositories;
 
 public class AccountRepository : IAccountRepository
 {

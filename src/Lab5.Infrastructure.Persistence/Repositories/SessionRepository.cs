@@ -1,7 +1,7 @@
 ﻿using Lab5.Application.Abstractions.Persistence;
 using Lab5.Domain.Models;
 
-namespace Lab5.Infrastructure.Persistence.Persistence.Repositories;
+namespace Lab5.Infrastructure.Persistence.Repositories;
 
 public class SessionRepository : ISessionRepository
 {

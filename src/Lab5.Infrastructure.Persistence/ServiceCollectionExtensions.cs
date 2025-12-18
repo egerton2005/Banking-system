@@ -1,9 +1,9 @@
 ﻿using Lab5.Application.Abstractions.Persistence;
 using Lab5.Application.Abstractions.Persistence.Repositories;
-using Lab5.Infrastructure.Persistence.Persistence.Repositories;
+using Lab5.Infrastructure.Persistence.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Lab5.Infrastructure.Persistence.Persistence;
+namespace Lab5.Infrastructure.Persistence;
 
 public static class ServiceCollectionExtensions
 {

@@ -2,14 +2,18 @@
 
 public static class CreateAccount
 {
-    public readonly record struct Request(string Password);
+    public readonly record struct Request(Guid SessionId, string Password);
 
     public abstract record Response
     {
         private Response() { }
 
-        public sealed record Success(long Account) : Response;
+        public sealed record Success(long AccountId) : Response;
 
-        public sealed record Failure(string Message) : Response;
+        public sealed record Unauthorized(string Message) : Response;
+
+        public sealed record Forbidden(string Message) : Response;
+
+        public sealed record InvalidPassword(string Message) : Response;
     }
 }

@@ -12,6 +12,8 @@ public static class GetHistory
 
         public sealed record Success(IEnumerable<AccountOperationDto> Operations) : Response;
 
-        public sealed record Failure(string Message) : Response;
+        public sealed record Unauthorized(string Message) : Response;
+
+        public sealed record Forbidden(string Message) : Response;
     }
 }

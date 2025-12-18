@@ -23,9 +23,9 @@ public class SessionService : ISessionService
         var id = new AccountId(request.Id);
         Account? account = _context.Accounts.Query(id);
         if (account is null)
-            return new CreateUserSession.Response.Failure("Account not found");
+            return new CreateUserSession.Response.AccountNotFound("Account not found");
         if (!account.ValidatePassword(new Password(request.Password)))
-            return new CreateUserSession.Response.Failure("Invalid password");
+            return new CreateUserSession.Response.InvalidPassword("Invalid password");
 
         var session = new Session(
             Guid.NewGuid(),
@@ -39,8 +39,8 @@ public class SessionService : ISessionService
 
     public CreateAdminSession.Response CreateAdminSession(CreateAdminSession.Request request)
     {
-        if (_systemPassword != request.SystemPassword)
-            return new CreateAdminSession.Response.Failure("System password does not match");
+        if (_systemPassword != new Password(request.SystemPassword))
+            return new CreateAdminSession.Response.InvalidPassword("System password does not match");
 
         var session = new Session(
             Guid.NewGuid(),

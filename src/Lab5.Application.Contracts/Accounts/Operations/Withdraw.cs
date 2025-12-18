@@ -12,6 +12,12 @@ public static class Withdraw
 
         public sealed record Success(AccountMoneyDto Account) : Response;
 
-        public sealed record Failure(string Message) : Response;
+        public sealed record Unauthorized(string Message) : Response;
+
+        public sealed record Forbidden(string Message) : Response;
+
+        public sealed record AccountNotFound(string Message) : Response;
+
+        public sealed record NotEnoughMoney(string Message) : Response;
     }
 }

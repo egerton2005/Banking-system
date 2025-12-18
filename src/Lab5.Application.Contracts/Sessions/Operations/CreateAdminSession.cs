@@ -1,10 +1,8 @@
-﻿using Lab5.Domain.ValueObjects;
-
-namespace Lab5.Application.Contracts.Sessions.Operations;
+﻿namespace Lab5.Application.Contracts.Sessions.Operations;
 
 public static class CreateAdminSession
 {
-    public readonly record struct Request(Password SystemPassword);
+    public readonly record struct Request(string SystemPassword);
 
     public abstract record Response
     {
@@ -12,6 +10,6 @@ public static class CreateAdminSession
 
         public sealed record Success(Guid SessionId) : Response;
 
-        public sealed record Failure(string Message) : Response;
+        public sealed record InvalidPassword(string Message) : Response;
     }
 }
