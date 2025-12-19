@@ -19,6 +19,7 @@
     <PackageVersion Include="SourceKit.Analyzers.Nullable" Version="1.0.50" />
     <PackageVersion Include="SourceKit.Analyzers.Properties" Version="1.0.50" />
     <PackageVersion Include="Itmo.Dev.Editorconfig" Version="1.0.12" />
+    <PackageVersion Include="SourceKit.Generators.Builder" Version="1.2.50" />
     <PackageVersion Include="StyleCop.Analyzers" Version="1.2.0-beta.507" />
     <PackageVersion Include="Swashbuckle.AspNetCore" Version="10.0.1" />
     <PackageVersion Include="xunit" Version="2.9.3" />

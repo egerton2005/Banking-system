@@ -1,6 +1,6 @@
-﻿using Lab5.Application.Abstractions.Persistence.Repositories;
+﻿using Lab5.Application.Abstractions.Persistence.Queries;
+using Lab5.Application.Abstractions.Persistence.Repositories;
 using Lab5.Domain.Models;
-using Lab5.Domain.ValueObjects;
 
 namespace Lab5.Infrastructure.Persistence.Repositories;
 
@@ -18,8 +18,8 @@ public class HistoryRepository : IHistoryRepository
         _history.Add(operation);
     }
 
-    public IEnumerable<AccountOperation> Query(AccountId id)
+    public IEnumerable<AccountOperation> Query(AccountIdQuery query)
     {
-        return _history.Where(x => x.Id == id);
+        return _history.Where(x => query.Ids is [] || query.Ids.Contains(x.Id));
     }
 }

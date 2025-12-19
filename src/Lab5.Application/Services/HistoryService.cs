@@ -1,4 +1,5 @@
 ﻿using Lab5.Application.Abstractions.Persistence;
+using Lab5.Application.Abstractions.Persistence.Queries;
 using Lab5.Application.Contracts.History;
 using Lab5.Application.Contracts.History.Models;
 using Lab5.Application.Contracts.History.Operations;
@@ -19,20 +20,24 @@ public class HistoryService : IHistoryService
 
     public GetHistory.Response GetHistory(GetHistory.Request request)
     {
-        Session? session = _context.Sessions.Query(new SessionId(request.SessionId));
+        Session? session = _context.Sessions
+            .Query(SessionIdQuery.Build(builder => builder.WithId(new SessionId(request.SessionId))))
+            .SingleOrDefault();
         var id = new AccountId(request.AccountId);
         if (id != session?.AccountId)
             return new GetHistory.Response.Unauthorized("Unauthorized");
         if (!session.Role.CanViewHistory())
             return new GetHistory.Response.Forbidden("Forbidden operation");
 
-        IEnumerable<AccountOperation> operations = _context.History.Query(id);
+        AccountOperationDto[] mappingDto = _context.History
+            .Query(AccountIdQuery.Build(builder => builder.WithId(id)))
+            .Where(x => x.Id == id)
+            .Select(operation => operation.MapToDto())
+            .ToArray();
 
         _context.History.Add(new AccountOperation(
             OperationType.ViewHistory,
             id));
-
-        IEnumerable<AccountOperationDto> mappingDto = operations.Select(operation => operation.MapToDto());
 
         return new GetHistory.Response.Success(mappingDto);
     }

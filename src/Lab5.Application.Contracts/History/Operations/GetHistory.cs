@@ -10,7 +10,7 @@ public static class GetHistory
     {
         private Response() { }
 
-        public sealed record Success(IEnumerable<AccountOperationDto> Operations) : Response;
+        public sealed record Success(IReadOnlyCollection<AccountOperationDto> Operations) : Response;
 
         public sealed record Unauthorized(string Message) : Response;
 

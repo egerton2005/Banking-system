@@ -1,4 +1,5 @@
 ﻿using Lab5.Application.Abstractions.Persistence;
+using Lab5.Application.Abstractions.Persistence.Queries;
 using Lab5.Application.Abstractions.Persistence.Repositories;
 using Lab5.Application.Contracts.Accounts.Operations;
 using Lab5.Application.Services;
@@ -33,18 +34,15 @@ public class ApplicationTests
 
         _service = new AccountService(_context);
 
-        _sessionRepo.Query(_sessionId)
-            .Returns(new Session(
-                _sessionId,
-                new UserSessionRole(),
-                _accountId));
+        _sessionRepo.Query(Arg.Any<SessionIdQuery>())
+            .Returns([new Session(_sessionId, new UserSessionRole(), _accountId)]);
     }
 
     [Fact]
     public void Withdraw_EnoughMoney()
     {
         var account = new Account(_accountId, new Password("1234"), new Money(1000));
-        _accountRepo.Query(_accountId).Returns(account);
+        _accountRepo.Query(Arg.Any<AccountIdQuery>()).Returns([account]);
 
         Withdraw.Response result = _service.Withdraw(new Withdraw.Request
         {
@@ -67,7 +65,7 @@ public class ApplicationTests
     public void Withdraw_NotEnoughMoney()
     {
         var account = new Account(_accountId, new Password("1234"), new Money(300));
-        _accountRepo.Query(_accountId).Returns(account);
+        _accountRepo.Query(Arg.Any<AccountIdQuery>()).Returns([account]);
 
         Withdraw.Response result = _service.Withdraw(new Withdraw.Request
         {
@@ -90,7 +88,7 @@ public class ApplicationTests
     public void Deposit_Should_UpdateBalance()
     {
         var account = new Account(_accountId, new Password("1234"), new Money(1000));
-        _accountRepo.Query(_accountId).Returns(account);
+        _accountRepo.Query(Arg.Any<AccountIdQuery>()).Returns([account]);
 
         Deposit.Response result = _service.Deposit(new Deposit.Request
         {

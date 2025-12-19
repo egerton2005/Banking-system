@@ -10,4 +10,8 @@
       <ProjectReference Include="..\Lab5.Domain\Lab5.Domain.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <PackageReference Include="SourceKit.Generators.Builder" />
+    </ItemGroup>
+
 </Project>

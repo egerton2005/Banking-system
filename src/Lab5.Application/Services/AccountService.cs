@@ -1,4 +1,5 @@
 ﻿using Lab5.Application.Abstractions.Persistence;
+using Lab5.Application.Abstractions.Persistence.Queries;
 using Lab5.Application.Contracts.Accounts;
 using Lab5.Application.Contracts.Accounts.Operations;
 using Lab5.Application.Mapping;
@@ -18,7 +19,9 @@ public class AccountService : IAccountService
 
     public CreateAccount.Response CreateAccount(CreateAccount.Request request)
     {
-        Session? session = _context.Sessions.Query(new SessionId(request.SessionId));
+        Session? session = _context.Sessions
+            .Query(SessionIdQuery.Build(builder => builder.WithId(new SessionId(request.SessionId))))
+            .SingleOrDefault();
         if (session is null)
             return new CreateAccount.Response.Unauthorized("Session not found");
         if (!session.Role.CanCreateAccount())
@@ -42,14 +45,18 @@ public class AccountService : IAccountService
 
     public Deposit.Response Deposit(Deposit.Request request)
     {
-        Session? session = _context.Sessions.Query(new SessionId(request.SessionId));
+        Session? session = _context.Sessions
+            .Query(SessionIdQuery.Build(builder => builder.WithId(new SessionId(request.SessionId))))
+            .SingleOrDefault();
         var id = new AccountId(request.AccountId);
         if (id != session?.AccountId)
             return new Deposit.Response.Unauthorized("Unauthorized");
         if (!session.Role.CanDeposit())
             return new Deposit.Response.Forbidden("Forbidden operation");
 
-        Account? account = _context.Accounts.Query(id);
+        Account? account = _context.Accounts.
+            Query(AccountIdQuery.Build(builder => builder.WithId(id)))
+            .SingleOrDefault();
         if (account is null)
             return new Deposit.Response.AccountNotFound("Account not found");
 
@@ -67,14 +74,18 @@ public class AccountService : IAccountService
 
     public GetBalance.Response GetBalance(GetBalance.Request request)
     {
-        Session? session = _context.Sessions.Query(new SessionId(request.SessionId));
+        Session? session = _context.Sessions
+            .Query(SessionIdQuery.Build(builder => builder.WithId(new SessionId(request.SessionId))))
+            .SingleOrDefault();
         var id = new AccountId(request.AccountId);
         if (id != session?.AccountId)
             return new GetBalance.Response.Unauthorized("Unauthorized");
         if (!session.Role.CanViewBalance())
             return new GetBalance.Response.Forbidden("Forbidden operation");
 
-        Account? account = _context.Accounts.Query(id);
+        Account? account = _context.Accounts.
+            Query(AccountIdQuery.Build(builder => builder.WithId(id)))
+            .SingleOrDefault();
         if (account is null)
             return new GetBalance.Response.AccountNotFound("Account not found");
 
@@ -87,14 +98,18 @@ public class AccountService : IAccountService
 
     public Withdraw.Response Withdraw(Withdraw.Request request)
     {
-        Session? session = _context.Sessions.Query(new SessionId(request.SessionId));
+        Session? session = _context.Sessions
+            .Query(SessionIdQuery.Build(builder => builder.WithId(new SessionId(request.SessionId))))
+            .SingleOrDefault();
         var id = new AccountId(request.AccountId);
         if (id != session?.AccountId)
             return new Withdraw.Response.Unauthorized("Unauthorized");
         if (!session.Role.CanWithdraw())
             return new Withdraw.Response.Forbidden("Forbidden operation");
 
-        Account? account = _context.Accounts.Query(id);
+        Account? account = _context.Accounts.
+            Query(AccountIdQuery.Build(builder => builder.WithId(id)))
+            .SingleOrDefault();
         if (account is null)
             return new Withdraw.Response.AccountNotFound("Account not found");
 

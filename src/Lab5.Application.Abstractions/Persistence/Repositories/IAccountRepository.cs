@@ -1,5 +1,5 @@
-﻿using Lab5.Domain.Models;
-using Lab5.Domain.ValueObjects;
+﻿using Lab5.Application.Abstractions.Persistence.Queries;
+using Lab5.Domain.Models;
 
 namespace Lab5.Application.Abstractions.Persistence.Repositories;
 
@@ -9,5 +9,5 @@ public interface IAccountRepository
 
     void Update(Account account);
 
-    Account? Query(AccountId id);
+    IEnumerable<Account> Query(AccountIdQuery query);
 }

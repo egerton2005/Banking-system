@@ -1,4 +1,5 @@
-﻿using Lab5.Application.Abstractions.Persistence.Repositories;
+﻿using Lab5.Application.Abstractions.Persistence.Queries;
+using Lab5.Application.Abstractions.Persistence.Repositories;
 using Lab5.Domain.Models;
 using Lab5.Domain.ValueObjects;
 
@@ -33,9 +34,9 @@ public class AccountRepository : IAccountRepository
         _accounts[account.Id] = account;
     }
 
-    public Account? Query(AccountId id)
+    public IEnumerable<Account> Query(AccountIdQuery query)
     {
-        _accounts.TryGetValue(id, out Account? account);
-        return account;
+        return _accounts.Values
+            .Where(x => query.Ids is [] || query.Ids.Contains(x.Id));
     }
 }

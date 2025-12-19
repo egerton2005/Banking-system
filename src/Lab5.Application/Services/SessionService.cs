@@ -1,4 +1,5 @@
 ﻿using Lab5.Application.Abstractions.Persistence;
+using Lab5.Application.Abstractions.Persistence.Queries;
 using Lab5.Application.Contracts.Sessions;
 using Lab5.Application.Contracts.Sessions.Operations;
 using Lab5.Domain.Models;
@@ -21,7 +22,9 @@ public class SessionService : ISessionService
     public CreateUserSession.Response CreateUserSession(CreateUserSession.Request request)
     {
         var id = new AccountId(request.Id);
-        Account? account = _context.Accounts.Query(id);
+        Account? account = _context.Accounts.
+            Query(AccountIdQuery.Build(builder => builder.WithId(id)))
+            .SingleOrDefault();
         if (account is null)
             return new CreateUserSession.Response.AccountNotFound("Account not found");
         if (!account.ValidatePassword(new Password(request.Password)))

@@ -1,4 +1,5 @@
-﻿using Lab5.Application.Abstractions.Persistence.Repositories;
+﻿using Lab5.Application.Abstractions.Persistence.Queries;
+using Lab5.Application.Abstractions.Persistence.Repositories;
 using Lab5.Domain.Models;
 using Lab5.Domain.ValueObjects;
 
@@ -18,9 +19,9 @@ public class SessionRepository : ISessionRepository
         _sessions.Add(session.Id, session);
     }
 
-    public Session? Query(SessionId sessionId)
+    public IEnumerable<Session> Query(SessionIdQuery query)
     {
-        _sessions.TryGetValue(sessionId, out Session? session);
-        return session;
+        return _sessions.Values
+            .Where(x => query.Ids is [] || query.Ids.Contains(x.Id));
     }
 }
