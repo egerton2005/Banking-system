@@ -18,7 +18,7 @@ public class AccountService : IAccountService
 
     public CreateAccount.Response CreateAccount(CreateAccount.Request request)
     {
-        Session? session = _context.Sessions.Query(request.SessionId);
+        Session? session = _context.Sessions.Query(new SessionId(request.SessionId));
         if (session is null)
             return new CreateAccount.Response.Unauthorized("Session not found");
         if (!session.Role.CanCreateAccount())
@@ -33,12 +33,16 @@ public class AccountService : IAccountService
 
         account = _context.Accounts.Add(account);
 
+        _context.History.Add(new AccountOperation(
+            OperationType.Create,
+            account.Id));
+
         return new CreateAccount.Response.Success(account.Id.Value);
     }
 
     public Deposit.Response Deposit(Deposit.Request request)
     {
-        Session? session = _context.Sessions.Query(request.SessionId);
+        Session? session = _context.Sessions.Query(new SessionId(request.SessionId));
         var id = new AccountId(request.AccountId);
         if (id != session?.AccountId)
             return new Deposit.Response.Unauthorized("Unauthorized");
@@ -63,7 +67,7 @@ public class AccountService : IAccountService
 
     public GetBalance.Response GetBalance(GetBalance.Request request)
     {
-        Session? session = _context.Sessions.Query(request.SessionId);
+        Session? session = _context.Sessions.Query(new SessionId(request.SessionId));
         var id = new AccountId(request.AccountId);
         if (id != session?.AccountId)
             return new GetBalance.Response.Unauthorized("Unauthorized");
@@ -83,7 +87,7 @@ public class AccountService : IAccountService
 
     public Withdraw.Response Withdraw(Withdraw.Request request)
     {
-        Session? session = _context.Sessions.Query(request.SessionId);
+        Session? session = _context.Sessions.Query(new SessionId(request.SessionId));
         var id = new AccountId(request.AccountId);
         if (id != session?.AccountId)
             return new Withdraw.Response.Unauthorized("Unauthorized");

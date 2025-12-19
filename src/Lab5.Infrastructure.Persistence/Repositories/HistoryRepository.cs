@@ -1,4 +1,4 @@
-﻿using Lab5.Application.Abstractions.Persistence;
+﻿using Lab5.Application.Abstractions.Persistence.Repositories;
 using Lab5.Domain.Models;
 using Lab5.Domain.ValueObjects;
 

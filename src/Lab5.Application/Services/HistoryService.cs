@@ -19,7 +19,7 @@ public class HistoryService : IHistoryService
 
     public GetHistory.Response GetHistory(GetHistory.Request request)
     {
-        Session? session = _context.Sessions.Query(request.SessionId);
+        Session? session = _context.Sessions.Query(new SessionId(request.SessionId));
         var id = new AccountId(request.AccountId);
         if (id != session?.AccountId)
             return new GetHistory.Response.Unauthorized("Unauthorized");

@@ -28,13 +28,13 @@ public class SessionService : ISessionService
             return new CreateUserSession.Response.InvalidPassword("Invalid password");
 
         var session = new Session(
-            Guid.NewGuid(),
+            new SessionId(Guid.NewGuid()),
             new UserSessionRole(),
             id);
 
         _context.Sessions.Add(session);
 
-        return new CreateUserSession.Response.Success(session.Id);
+        return new CreateUserSession.Response.Success(session.Id.Value);
     }
 
     public CreateAdminSession.Response CreateAdminSession(CreateAdminSession.Request request)
@@ -43,11 +43,11 @@ public class SessionService : ISessionService
             return new CreateAdminSession.Response.InvalidPassword("System password does not match");
 
         var session = new Session(
-            Guid.NewGuid(),
+            new SessionId(Guid.NewGuid()),
             new AdminSessionRole());
 
         _context.Sessions.Add(session);
 
-        return new CreateAdminSession.Response.Success(session.Id);
+        return new CreateAdminSession.Response.Success(session.Id.Value);
     }
 }

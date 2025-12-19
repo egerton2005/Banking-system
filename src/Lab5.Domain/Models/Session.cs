@@ -5,14 +5,14 @@ namespace Lab5.Domain.Models;
 
 public class Session
 {
-    public Session(Guid id, ISessionRole role, AccountId? accountId = null)
+    public Session(SessionId id, ISessionRole role, AccountId? accountId = null)
     {
         Id = id;
         Role = role;
         AccountId = accountId;
     }
 
-    public Guid Id { get; }
+    public SessionId Id { get; }
 
     public ISessionRole Role { get; }
 
